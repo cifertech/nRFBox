@@ -10,8 +10,7 @@
     <a href="https://github.com/cifertech/nrfbox"><img src="https://img.shields.io/github/stars/cifertech/nrfbox?style=social"/></a>
     <a href="https://github.com/cifertech/nrfbox"><img src="https://img.shields.io/github/forks/cifertech/nrfbox?style=social"/></a>
     <img src="https://img.shields.io/github/downloads/cifertech/nrfbox/total?color=00bcd4&label=downloads&logo=github"/>
-    <img src="https://img.shields.io/badge/nRF24-BLE%20%2B%202.4GHz-00bcd4"/>
-    <img src="https://img.shields.io/badge/ESP32--C5-TFT-00bcd4"/>
+    <img src="https://img.shields.io/badge/nRF24-5GHz%20%2B%202.4GHz-00bcd4"/>
     <img src="https://img.shields.io/badge/license-MIT-00bcd4"/>
   </p>
 
