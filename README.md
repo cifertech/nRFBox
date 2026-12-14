@@ -28,7 +28,7 @@
 
 Complete project story, tutorials, and feature guides live in the [Wiki](https://github.com/cifertech/nRFBox/wiki).
 
-<div>&nbsp;</div>
+
 
 ## ⚡ Web programmer
 
