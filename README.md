@@ -1,5 +1,3 @@
-
-
 <div align="center">
 
   <img src="https://github.com/user-attachments/assets/1f3df5b3-2d5c-416c-a17d-5b5da61423dd" alt="nRFBOX Banner" width="100%"/>
@@ -13,6 +11,7 @@
     <a href="https://github.com/cifertech/nrfbox"><img src="https://img.shields.io/github/forks/cifertech/nrfbox?style=social"/></a>
     <img src="https://img.shields.io/github/downloads/cifertech/nrfbox/total?color=00bcd4&label=downloads&logo=github"/>
     <img src="https://img.shields.io/badge/nRF24-BLE%20%2B%202.4GHz-00bcd4"/>
+    <img src="https://img.shields.io/badge/ESP32--C5-TFT-00bcd4"/>
     <img src="https://img.shields.io/badge/license-MIT-00bcd4"/>
   </p>
 
@@ -21,14 +20,26 @@
     <a href="https://www.instagram.com/cifertech/"><img src="https://img.shields.io/badge/Instagram-00bcd4?logo=instagram&logoColor=black"/></a>
     <a href="https://www.youtube.com/@techcifer"><img src="https://img.shields.io/badge/YouTube-00bcd4?logo=youtube&logoColor=black"/></a>
     <a href="https://cifertech.net/"><img src="https://img.shields.io/badge/Website-00bcd4?logo=googlechrome&logoColor=black"/></a>
+    <a href="https://www.patreon.com/cifertech"><img src="https://img.shields.io/badge/Patreon-00bcd4?logo=patreon&logoColor=black"/></a>
   </p>
 
 </div>
 
 ## 📖 Explore the nRFBox Wiki
 
-Complete project story, in-depth tutorials, and all the features in [Wiki](https://github.com/cifertech/nRFBox/wiki)! From Wi-Fi deauthentication attacks to Sub-GHz signal replay, the Wiki covers everything you need to get started. [Click here to explore now!](https://github.com/cifertech/nRFBox/wiki)
-  
+Complete project story, tutorials, and feature guides live in the [Wiki](https://github.com/cifertech/nRFBox/wiki).
+
+<div>&nbsp;</div>
+
+## ⚡ Web programmer
+
+Flash nRFBox from Chrome or Edge **[cifertech.github.io/nrfbox](https://cifertech.github.io/nrfbox/)**
+
+| Board | Hardware | Releases |
+| --- | --- | --- |
+| **nRFBox Classic** | ESP32 + 0.96″ OLED + 3× nRF24 | ≤ **v2.7.2** |
+| **nRFBox C5** | ESP32-C5 + ST7789 TFT + 3× nRF24 | **v2.8.0+** |
+
 <div>&nbsp;</div>
 
 <h2>🛠 Functionality Status and Reliability</h2>
@@ -47,82 +58,120 @@ Complete project story, in-depth tutorials, and all the features in [Wiki](https
       <td><strong>Scanner</strong></td>
       <td>Stable</td>
       <td>High</td>
-      <td>Reliably scans the 2.4 GHz band to detect active channels and nearby devices. Occasional misses in high-interference environments.</td>
+      <td>Scans the 2.4 GHz band for channel activity. Occasional misses in high-interference environments.</td>
     </tr>
     <tr>
       <td><strong>Analyzer</strong></td>
       <td>Stable</td>
       <td>High</td>
-      <td>Provides useful insights into detected signals, but additional updates are needed for improved accuracy and detailed analysis.</td>
+      <td>Live spectrum view with peak markers on the display.</td>
     </tr>
     <tr>
-      <td><strong>Jammer</strong></td>
+      <td><strong>WLAN Jammer</strong></td>
       <td>Stable</td>
       <td>High</td>
-      <td>Basic jamming works but effectiveness varies by device type and signal strength. Testing on select channels is recommended.</td>
+      <td>Targeted Wi-Fi channel jamming. Effectiveness varies by range and device.</td>
+    </tr>
+    <tr>
+      <td><strong>Proto Kill</strong></td>
+      <td>Stable</td>
+      <td>Medium</td>
+      <td>Multi-protocol RF mode hop (Wi-Fi, BLE, Zigbee, RC, and more).</td>
     </tr>
     <tr>
       <td><strong>BLE Jammer</strong></td>
       <td>Stable</td>
       <td>High</td>
-      <td>Disrupts BLE devices inconsistently. Further improvements are needed to ensure stability and effectiveness across BLE variants.</td>
+      <td>Disrupts BLE traffic; results vary across devices.</td>
     </tr>
     <tr>
       <td><strong>BLE Spoofer</strong></td>
       <td>Stable</td>
       <td>Low</td>
-      <td>Capable of simulating basic BLE signals but has limited compatibility. Best for controlled testing scenarios.</td>
+      <td>Simulates BLE advertising for testing. Best in controlled setups.</td>
     </tr>
     <tr>
       <td><strong>Sour Apple</strong></td>
       <td>Stable</td>
       <td>Low</td>
-      <td>Specialized attack method with limited reliability; effective only under specific conditions. Further tuning is required.</td>
+      <td>Specialized BLE test mode. Effective only under specific conditions.</td>
+    </tr>
+    <tr>
+      <td><strong>BLE / Wi-Fi Scan</strong></td>
+      <td>Stable</td>
+      <td>High</td>
+      <td>List nearby BLE devices and Wi-Fi networks with RSSI detail.</td>
+    </tr>
+    <tr>
+      <td><strong>Packet Monitor</strong></td>
+      <td>Stable</td>
+      <td>Medium</td>
+      <td>Wi-Fi activity visualization on the TFT.</td>
+    </tr>
+    <tr>
+      <td><strong>Deauth Detect</strong></td>
+      <td>Stable</td>
+      <td>Medium</td>
+      <td>Detect deauthentication frames on networks you own.</td>
+    </tr>
+    <tr>
+      <td><strong>Deauther (Classic)</strong></td>
+      <td>Stable</td>
+      <td>Medium</td>
+      <td>Send deauthentication frames to disrupt client connections.</td>
+    </tr>
+    <tr>
+      <td><strong>Deauther (C5)</strong></td>
+      <td>In progress</td>
+      <td>Low </td>
+      <td>Not working correctly on the ESP32-C5 build yet. Fix in progress.</td>
     </tr>
   </tbody>
 </table>
 
+> [!WARNING]
+> **Deauther on ESP32-C5:** the Deauther tool does not work correctly on the C5 / TFT line yet. This is a known issue and a fix is in progress. Classic ESP32 builds are unaffected.
+
 > [!NOTE]
-> - When using **multiple NRF24** modules, the power demands can exceed the capabilities of the onboard power supply or regulator. Running three NRF modules simultaneously may cause instability, leading to intermittent failures or causing the nRFBox to stop functioning altogether.
-> - **Range Limitations**: The jammer is most effective at short range. Beyond a certain distance, the signal weakens, making it harder to consistently disrupt communication.
-> - **Device Variability**: Different devices react to jamming signals in varying ways. Some may be more resistant.
-
-
+> - When using **multiple NRF24** modules, power draw can exceed a weak supply. Three modules at once may brown out the board.
+> - **Range**: jammer and related RF tools work best at short range.
+> - **Device variability**: different targets react differently.
+> - Use only on networks and devices you own or have permission to test.
 
 <div>&nbsp;</div>
 
-<!-- About the Project -->
 ## :star2: About the Project
-nRFBOX is a wireless toolkit designed to explore, analyze, and interact with various wireless communication protocols. It combines the ESP32 Wroom32U, NRF24 modules, an OLED display, and other components to create a multifunctional device that can act as a scanner, analyzer, jammer, BLE jammer, BLE spoofer, and perform advanced tasks such as the "Sour Apple" attack.
 
+nRFBox is an open-source 2.4 GHz wireless toolkit by CiferTech. It combines ESP32 hardware, multiple nRF24 radios, and a handheld UI for scanning, analysis, BLE/Wi-Fi tools, and protocol testing.
 
+**Current mainline (v2.8.0+)** runs on **ESP32-C5** with an **ST7789 240×240 TFT**, shared SPI for display + radios, NeoPixels, and six navigation buttons.
 
-<div align="center"> 
-  <img src="https://github.com/user-attachments/assets/1d49f15d-45be-4ed4-b92a-842d628c8695" alt="screenshot" width="Auto" height="Auto" />
+**Classic line (≤ v2.7.2)** uses **ESP32-WROOM-32U** with a **0.96″ OLED**.
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/b187823e-feff-4cbb-947b-34c433fa02fc" alt="screenshot" width="Auto" height="Auto" />
 </div>
 
 
 
-<!-- Features -->
+
+
 ### 🎯 Features
 
-- **Scanner** - Scans the 2.4GHz frequency band to detect active channels and devices.
-- **Analyzer** - Analyzes the detected signals and provides detailed information about the activity.
-- **Jammer** - Jams wireless communication on selected channels to test network robustness.
-- **BLE Jammer** - Specifically targets Bluetooth Low Energy (BLE) devices to disrupt their communication.
-- **BLE Spoofer** - Spoofs BLE devices to simulate various BLE signals for testing and research.
-- **Sour Apple** - A specialized attack for testing security measures against specific wireless vulnerabilities.
-- **Proto Kill Mode** - Proto Kill has evolved into a powerful tool for disrupting various protocols.
-- **WiFi Scanner** - Scan for hidden and visible BLE devices
-- **BLE Scanner** - List nearby Wi-Fi networks with extended details
-- **Wi-Fi Deauthentication Attack** - Send deauthentication frames to disrupt client connections
+- **Scanner** - 2.4 GHz channel activity history
+- **Analyzer** - Live spectrum bars on the display
+- **WLAN Jammer** - Targeted Wi-Fi channel jamming
+- **Proto Kill** - Multi-protocol RF disruption modes
+- **BLE Jammer / Spoofer / Sour Apple** - BLE test tools
+- **BLE Scan / Wi-Fi Scan** - Nearby device and network lists with RSSI
+- **Packet Monitor** - Wi-Fi traffic visualization
+- **Deauth Detect / Deauther** - Deauthentication detect and test tools (Deauther on C5 is broken for now; fix in progress)
+- **Settings** - Brightness and system options
 
-> Explore the nRFBOX's features in detail at the [nRFBOX Wiki](https://github.com/cifertech/nRFBox/wiki/Features)! 
-
+> More detail: [nRFBox Wiki / Features](https://github.com/cifertech/nRFBox/wiki/Features)
 
 <div>&nbsp;</div>
 
-<!-- nRFBOX V2 -->
 ## :eyes: nRFBox Versions: Then and Now
 
 <table>
@@ -130,15 +179,14 @@ nRFBOX is a wireless toolkit designed to explore, analyze, and interact with var
     <td style="text-align: center;">
       <img src="https://github.com/user-attachments/assets/b121fe84-c789-409a-85f5-21f6d5854347" alt="nRFBOX V1" style="width: 400px; border: 1px solid #ccc; border-radius: 5px;">
       <p style="font-style: italic; font-size: 14px; margin-top: 5px;">nRFBox-v1 based on Arduino</p>
-    </td>    
-    <td style="text-align: center;">
-      <img src="https://github.com/user-attachments/assets/a044ab5e-346c-415f-b1fb-f65aa04c520a" alt="nRFBOX V2" style="width: 400px; border: 1px solid #ccc; border-radius: 5px;">
-      <p style="font-style: italic; font-size: 14px; margin-top: 5px;">nRFBox-v2 based on ESP32</p>
     </td>
-    </td>    
     <td style="text-align: center;">
-      <img src="https://github.com/user-attachments/assets/bee71205-64b0-4f40-bf15-2675d3468bc1" alt="nRFBOX V3" style="width: 400px; border: 1px solid #ccc; border-radius: 5px;">
-      <p style="font-style: italic; font-size: 14px; margin-top: 5px;">nRFBox-v3 based on ESP32</p>
+      <img src="https://github.com/user-attachments/assets/bee71205-64b0-4f40-bf15-2675d3468bc1" alt="nRFBOX V2" style="width: 400px; border: 1px solid #ccc; border-radius: 5px;">
+      <p style="font-style: italic; font-size: 14px; margin-top: 5px;">nRFBox Classic (through v2.7.2)</p>
+    </td>
+    <td style="text-align: center;">
+      <img src="https://github.com/user-attachments/assets/5553873c-7a52-4a0a-8d5c-5c1ddd2e08a4" alt="nRFBOX V3" style="width: 400px; border: 1px solid #ccc; border-radius: 5px;">
+      <p style="font-style: italic; font-size: 14px; margin-top: 5px;">nRFBox C5</p>
     </td>
   </tr>
 </table>
@@ -146,14 +194,17 @@ nRFBOX is a wireless toolkit designed to explore, analyze, and interact with var
 
 
 
-<!-- License -->
+
+
+
+
+
 ## :warning: License
 
 Distributed under the MIT License. See LICENSE.txt for more information.
 
 
 
-<!-- Contact -->
 ## :handshake: Contact
 
 ▶ Support me on Patreon [patreon.com/cifertech](https://www.patreon.com/cifertech)
@@ -164,10 +215,9 @@ Project Link: [https://github.com/cifertech/nRFBOX](https://github.com/cifertech
 
 
 
-<!-- Acknowledgments -->
-## :gem: Acknowledgements 
+## :gem: Acknowledgements
 
-**The libraries and projects listed below are used in the nRFBox Project:**
+**Libraries and projects used in nRFBox:**
  - [Poor Man’s 2.4 GHz Scanner](https://forum.arduino.cc/t/poor-mans-2-4-ghz-scanner/54846)
  - [arduino_oled_menu](https://github.com/upiir/arduino_oled_menu)
  - [nRF24L01-WiFi-Jammer](https://github.com/hugorezende/nRF24L01-WiFi-Jammer)
@@ -175,5 +225,4 @@ Project Link: [https://github.com/cifertech/nRFBOX](https://github.com/cifertech
  - [AppleJuice](https://github.com/ECTO-1A/AppleJuice)
  - [ESP32-Sour-Apple](https://github.com/RapierXbox/ESP32-Sour-Apple)
 
-**Community Contributors**: Thanks to everyone who helped improve nRFBox! Your support is much appreciated!
-
+**Community Contributors**: Thanks to everyone who helped improve nRFBox!
