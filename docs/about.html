@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About nRFBox: open-source 2.4 GHz wireless toolkit by CiferTech." />
+  <title>About nRFBox</title>
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Doto:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hackernoon/pixel-icon-library/fonts/iconfont.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="programmer.css" />
+</head>
+<body class="page-programmer">
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__brand">
+        <span class="nav__logo">nRF<em>Box</em></span>
+        <span class="nav__badge" data-repo-version>v2.8.0</span>
+      </a>
+      <nav class="nav__links" id="nav-links">
+        <a href="index.html">Programmer</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost btn--sm" href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">
+          <i class="hn hn-github"></i> GitHub
+        </a>
+        <a class="btn btn--ghost btn--sm" href="https://www.patreon.com/cifertech" target="_blank" rel="noopener">
+          <i class="hn hn-heart"></i> Patreon
+        </a>
+        <button class="nav__burger" id="nav-burger" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section--programmer">
+      <div class="section__inner section__inner--narrow">
+
+        <header class="prog-head">
+          <span class="eyebrow"><i class="hn hn-info-circle"></i>About</span>
+          <h1 class="section__title">nRFBox project<span class="accent">.</span></h1>
+          <p class="section__sub">
+            Open-source 2.4 GHz wireless toolkit by CiferTech. Scan, analyze, and experiment with Wi-Fi, BLE, and nRF24.
+          </p>
+        </header>
+
+        <article class="flasher about-card">
+          <h2 class="about-card__title">What it is</h2>
+          <p class="about-card__text">
+            nRFBox is a handheld wireless research toolkit built around ESP32 hardware and multiple nRF24 modules.
+            It combines spectrum tools, BLE utilities, Wi-Fi helpers, and protocol disruption modes in one device,
+            useful for labs, learning, and controlled testing.
+          </p>
+        </article>
+
+        <div class="about-grid">
+          <article class="flasher about-card">
+            <h2 class="about-card__title"><i class="ti ti-device-desktop"></i> Hardware</h2>
+            <ul class="about-list">
+              <li>
+                <strong>nRFBox C5</strong>
+                <span>ESP32-C5 · ST7789 240×240 TFT · 3× nRF24 · NeoPixels</span>
+              </li>
+              <li>
+                <strong>nRFBox Classic</strong>
+                <span>ESP32-WROOM-32U · 0.96″ OLED · 3× nRF24 · NeoPixels</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="flasher about-card">
+            <h2 class="about-card__title"><i class="ti ti-apps"></i> Features</h2>
+            <ul class="about-list about-list--compact">
+              <li><strong>Scanner</strong><span>2.4 GHz channel activity</span></li>
+              <li><strong>Analyzer</strong><span>Live spectrum view</span></li>
+              <li><strong>WLAN / BLE jammer</strong><span>Targeted RF modes</span></li>
+              <li><strong>Proto Kill</strong><span>Multi-protocol hop</span></li>
+              <li><strong>BLE tools</strong><span>Scan, spoof, Sour Apple</span></li>
+              <li><strong>Wi-Fi tools</strong><span>Scan, monitor, deauth detect</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="flasher about-card">
+          <h2 class="about-card__title"><i class="ti ti-git-branch"></i> Versions</h2>
+          <ul class="about-list">
+            <li>
+              <strong>Up to v2.7.2</strong>
+              <span>Classic ESP32 + 0.96″ OLED line</span>
+            </li>
+            <li>
+              <strong>v2.8.0 and newer</strong>
+              <span>ESP32-C5 + ST7789 TFT line</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="flasher about-card">
+          <h2 class="about-card__title"><i class="ti ti-shield"></i> Notes</h2>
+          <p class="about-card__text">
+            Multi-nRF24 setups can draw more current than a weak supply can deliver. Brownouts and instability are common
+            if power is marginal. Range and effectiveness vary by antenna, environment, and target device.
+            Use only on networks and devices you own or have permission to test.
+          </p>
+        </article>
+
+        <div class="about-actions">
+          <a class="btn btn--primary" href="index.html"><i class="hn hn-bolt"></i> Open programmer</a>
+          <a class="btn btn--ghost" href="https://github.com/cifertech/nrfbox/wiki" target="_blank" rel="noopener">
+            <i class="ti ti-book"></i> Wiki
+          </a>
+          <a class="btn btn--ghost" href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">
+            <i class="hn hn-github"></i> Source
+          </a>
+          <a class="btn btn--ghost" href="https://www.patreon.com/cifertech" target="_blank" rel="noopener">
+            <i class="hn hn-heart"></i> Patreon
+          </a>
+        </div>
+
+        <p class="about-license">
+          © <span id="year">2026</span> CiferTech · MIT License ·
+          <a href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">cifertech/nrfbox</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>© <span id="year-foot">2026</span> CiferTech · nRFBox</p>
+      <div class="footer__links">
+        <a href="index.html">Programmer</a>
+        <a href="https://github.com/cifertech/nrfbox/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://cifertech.github.io/ESP32-DIV/" target="_blank" rel="noopener">ESP32-DIV</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const y = String(new Date().getFullYear());
+      document.getElementById("year") && (document.getElementById("year").textContent = y);
+      document.getElementById("year-foot") && (document.getElementById("year-foot").textContent = y);
+
+      const burger = document.getElementById("nav-burger");
+      const links = document.getElementById("nav-links");
+      burger?.addEventListener("click", () => links?.classList.toggle("is-open"));
+      links?.addEventListener("click", (e) => {
+        if (e.target.tagName === "A") links.classList.remove("is-open");
+      });
+
+      fetch("https://api.github.com/repos/cifertech/nrfbox/releases/latest")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rel) => {
+          if (!rel?.tag_name) return;
+          const v = String(rel.tag_name).replace(/^v/i, "");
+          document.querySelectorAll("[data-repo-version]").forEach((el) => {
+            el.textContent = `v${v}`;
+          });
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

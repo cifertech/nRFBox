@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Flash nRFBox firmware from your browser. ESP32-C5 step-by-step programmer." />
+  <title>nRFBox Programmer</title>
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Doto:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hackernoon/pixel-icon-library/fonts/iconfont.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="programmer.css" />
+
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body class="page-programmer">
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__brand">
+        <span class="nav__logo">nRF<em>Box</em></span>
+        <span class="nav__badge" data-repo-version>v2.8.0</span>
+      </a>
+      <nav class="nav__links" id="nav-links">
+        <a href="index.html" aria-current="page">Programmer</a>
+        <a href="about.html">About</a>
+        <a href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost btn--sm" href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">
+          <i class="hn hn-github"></i> GitHub
+        </a>
+        <a class="btn btn--ghost btn--sm" href="https://www.patreon.com/cifertech" target="_blank" rel="noopener">
+          <i class="hn hn-heart"></i> Patreon
+        </a>
+        <button class="nav__burger" id="nav-burger" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section--programmer" id="flash">
+      <div class="section__inner section__inner--narrow">
+
+        <header class="prog-head">
+          <span class="eyebrow"><i class="hn hn-bolt"></i>Programmer</span>
+          <h1 class="section__title">Flash nRFBox<br />step by step<span class="accent">.</span></h1>
+          <p class="section__sub">
+            C5 + TFT or Classic ESP32 + OLED · Chrome or Edge ·
+            <span data-repo-version>v2.8.0</span>
+          </p>
+        </header>
+
+        <nav class="prog-track" id="prog-track" aria-label="Flash steps">
+          <button type="button" class="prog-track__item is-active" data-goto="1" aria-current="step">
+            <span class="prog-track__num">1</span>
+            <span class="prog-track__label">Prepare</span>
+          </button>
+          <span class="prog-track__rule" aria-hidden="true"></span>
+          <button type="button" class="prog-track__item" data-goto="2">
+            <span class="prog-track__num">2</span>
+            <span class="prog-track__label">Install</span>
+          </button>
+          <span class="prog-track__rule" aria-hidden="true"></span>
+          <button type="button" class="prog-track__item" data-goto="3">
+            <span class="prog-track__num">3</span>
+            <span class="prog-track__label">Verify</span>
+          </button>
+        </nav>
+
+        <div id="wizard">
+
+          <!-- Step 1 -->
+          <div class="prog-panel is-active" data-panel="1" role="tabpanel">
+            <div class="flasher prog-panel__card">
+              <h2 class="prog-panel__title">Enter download mode</h2>
+              <p class="prog-panel__desc">Put the board into flash mode, then connect USB.</p>
+
+              <ol class="prep-list">
+                <li>
+                  <span class="prep-list__n" aria-hidden="true">1</span>
+                  <div class="prep-list__body">
+                    <strong>Hold BOOT</strong>
+                    <span>Keep the BOOT button pressed.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prep-list__n" aria-hidden="true">2</span>
+                  <div class="prep-list__body">
+                    <strong>Tap RESET</strong>
+                    <span>Press and release RESET while still holding BOOT.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prep-list__n" aria-hidden="true">3</span>
+                  <div class="prep-list__body">
+                    <strong>Release BOOT</strong>
+                    <span>The chip is now in download mode.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prep-list__n" aria-hidden="true">4</span>
+                  <div class="prep-list__body">
+                    <strong>Plug in USB</strong>
+                    <span>Connect the board with a data-capable USB cable.</span>
+                  </div>
+                </li>
+              </ol>
+
+              <p class="prog-note">
+                <i class="ti ti-info-circle"></i>
+                <span>Pick your hardware in the next step. First install? Choose <strong>Erase device</strong> when prompted.</span>
+              </p>
+
+              <div class="prog-actions">
+                <button type="button" class="btn btn--primary" data-goto="2">
+                  Continue <i class="ti ti-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="prog-panel" data-panel="2" role="tabpanel" hidden>
+            <div class="flasher prog-panel__card">
+              <div class="flasher__head">
+                <div>
+                  <p class="flasher__label">Latest firmware</p>
+                  <p class="flasher__ver" data-repo-version>v2.8.0</p>
+                </div>
+                <a class="flasher__releases" id="releases-link"
+                   href="https://github.com/cifertech/nrfbox/releases" target="_blank" rel="noopener">
+                  All releases <i class="ti ti-arrow-up-right"></i>
+                </a>
+              </div>
+
+              <div class="flasher__boards" id="board-picker">
+                <button type="button" class="board is-active"
+                  data-board="c5"
+                  data-chip="ESP32-C5"
+                  data-size="merged image"
+                  data-esptool="esp32c5">
+                  <span class="board__name">nRFBox C5</span>
+                  <span class="board__chip">ESP32-C5 · ST7789 TFT</span>
+                </button>
+                <button type="button" class="board"
+                  data-board="oled"
+                  data-chip="ESP32"
+                  data-size="merged image"
+                  data-esptool="esp32">
+                  <span class="board__name">nRFBox Classic</span>
+                  <span class="board__chip">ESP32 · 0.96″ OLED</span>
+                </button>
+              </div>
+
+              <div class="flasher__file">
+                <i class="ti ti-file-code"></i>
+                <div class="flasher__file-info">
+                  <span class="flasher__file-name" id="fw-name">nRFBox-c5-v2.8.0-merged.bin</span>
+                  <span class="flasher__file-meta" id="fw-meta">ESP32-C5 · complete image (bootloader + partitions + app)</span>
+                </div>
+                <span class="flasher__file-tag" id="fw-tag">v2.8.0</span>
+              </div>
+
+              <p class="flasher__warn" id="fw-stale-warn" hidden>
+                <i class="ti ti-alert-circle"></i>
+                No firmware found for this board (<span data-repo-version>v2.8.0</span>).
+                Add a <code>.bin</code> on the
+                <a id="release-dl-link" href="https://github.com/cifertech/nrfbox/releases" target="_blank" rel="noopener">GitHub release</a>
+                or in <code>docs/firmware/</code>.
+              </p>
+
+                <div class="flasher__action">
+                  <esp-web-install-button id="install-btn" manifest="manifest.json">
+                    <button slot="activate" class="btn btn--primary" type="button">
+                      <i class="hn hn-bolt"></i> Install firmware
+                    </button>
+                    <span slot="unsupported">
+                      Use Chrome or Edge on desktop for Web Serial flashing.
+                    </span>
+                    <span slot="not-allowed">
+                      Serial access was blocked. Allow permissions and retry.
+                    </span>
+                  </esp-web-install-button>
+                  <a class="btn btn--ghost" id="dl-btn" href="firmware/nRFBox-c5-v2.8.0-merged.bin" download>
+                    <i class="hn hn-download"></i> Download .bin
+                  </a>
+                </div>
+
+                <p class="flasher__warn" id="browser-warn" hidden>
+                  <i class="ti ti-alert-circle"></i>
+                  Web Serial requires Chrome or Edge on desktop. Open this page in Chrome/Edge (not Cursor preview / Firefox), then click Install.
+                </p>
+
+              <details class="flasher__alt">
+                <summary><i class="ti ti-terminal-2"></i> Flash with esptool instead</summary>
+                <div class="flasher__cmd-row">
+                  <code class="flasher__cmd" id="esptool-cmd">esptool.py --chip esp32c5 --baud 921600 write_flash 0x0 nRFBox-c5-v2.8.0-merged.bin</code>
+                  <button type="button" class="btn btn--ghost btn--sm" id="copy-cmd" title="Copy command"><i class="ti ti-copy"></i></button>
+                </div>
+              </details>
+
+              <ul class="flasher__tips">
+                <li><i class="ti ti-cpu"></i><span id="tip-board"><strong>C5 / TFT:</strong> flash with chip <code>esp32c5</code>. <strong>Classic / OLED:</strong> use <code>esp32</code>.</span></li>
+                <li><i class="ti ti-plug"></i><span id="tip-port">C5 uses the <strong>UART</strong> port (not USB-JTAG). Classic uses the CP2102 USB port.</span></li>
+                <li><i class="ti ti-hand-click"></i><span>Device not detected? Hold <strong>BOOT</strong>, tap <strong>RESET</strong>, then release BOOT and retry.</span></li>
+                <li><i class="ti ti-info-circle"></i><span>First install? Choose <strong>Erase device</strong> when prompted.</span></li>
+              </ul>
+
+              <div class="prog-actions">
+                <button type="button" class="btn btn--ghost" data-goto="1">Back</button>
+                <button type="button" class="btn btn--primary" data-goto="3">
+                  Continue <i class="ti ti-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="prog-panel" data-panel="3" role="tabpanel" hidden>
+            <div class="flasher prog-panel__card">
+              <h2 class="prog-panel__title">Reboot &amp; verify</h2>
+              <p class="prog-panel__desc">Restart the board and confirm the menu boots on the TFT.</p>
+
+              <ol class="prep-list">
+                <li>
+                  <span class="prep-list__n" aria-hidden="true">1</span>
+                  <div class="prep-list__body">
+                    <strong>Press RESET</strong>
+                    <span>Or unplug and replug USB if RESET isn’t available.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prep-list__n" aria-hidden="true">2</span>
+                  <div class="prep-list__body">
+                    <strong>Wait for boot</strong>
+                    <span>The TFT should load the nRFBox menu.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prep-list__n" aria-hidden="true">3</span>
+                  <div class="prep-list__body">
+                    <strong>You’re done</strong>
+                    <span>Scanner, Wi-Fi, BLE, and Proto Kill are ready to use.</span>
+                  </div>
+                </li>
+              </ol>
+
+              <p class="prog-note">
+                <i class="ti ti-refresh"></i>
+                <span>Boot-loop after a major upgrade? Run <code class="step__code step__code--inline">esptool.py erase_flash</code>, then flash again from step 2.</span>
+              </p>
+
+              <div class="prog-actions">
+                <button type="button" class="btn btn--ghost" data-goto="2">Back</button>
+                <a class="btn btn--primary" href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">
+                  <i class="hn hn-github"></i> View project
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>© <span id="year">2026</span> CiferTech · nRFBox</p>
+      <div class="footer__links">
+        <a href="https://github.com/cifertech/nrfbox" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/cifertech/nrfbox/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://cifertech.github.io/ESP32-DIV/" target="_blank" rel="noopener">ESP32-DIV</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
