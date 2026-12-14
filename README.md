@@ -165,7 +165,7 @@ nRFBox is an open-source 2.4 GHz wireless toolkit by CiferTech. It combines ESP3
 - **BLE Jammer / Spoofer / Sour Apple** - BLE test tools
 - **BLE Scan / Wi-Fi Scan** - Nearby device and network lists with RSSI
 - **Packet Monitor** - Wi-Fi traffic visualization
-- **Deauth Detect / Deauther** - Deauthentication detect and test tools (Deauther on C5 is broken for now; fix in progress)
+- **Deauth Detect / Deauther** - Deauthentication detect and test tools
 - **Settings** - Brightness and system options
 
 > More detail: [nRFBox Wiki / Features](https://github.com/cifertech/nRFBox/wiki/Features)
